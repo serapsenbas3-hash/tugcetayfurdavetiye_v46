@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tuğçe & Tayfur Düğün Davetiyesi</title>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body, html {scroll-behavior:smooth; font-family:'Times New Roman', serif; color:black;}
+
+    section {height:100vh; display:flex; justify-content:center; align-items:center; flex-direction:column; text-align:center;}
+
+    /* 1. Sayfa */
+    #sayfa1 {
+      background: url('ahlar köprüsü.png') no-repeat center center/cover;
+      filter: brightness(1.3) blur(4px);
+      position: relative;
+    }
+    #sayfa1 .icerik {
+      position: absolute;
+      color:black;
+      text-shadow: 1px 1px 2px rgba(255,255,255,0.6);
+      font-style: italic;
+    }
+    #sayfa1 h1 {font-size: 3em; font-weight:bold;}
+    #sayfa1 h1 span {font-size:1.2em;}
+    #sayfa1 p {margin-top:20px; font-size:1.2em;}
+    #sayfa1 .aile {margin-top:20px; font-size:1.1em; white-space: pre;}
+    #sayfa1 .alt {position:absolute; bottom:20px; font-size:0.9em; font-family:Calibri, sans-serif;}
+
+    /* 2. Sayfa */
+    #sayfa2 {
+      background: url('Çerçeve.jpg') no-repeat center center/cover;
+      position: relative;
+    }
+    #sayfa2 .icerik {
+      background-color: rgba(255,255,255,0.7);
+      padding:20px;
+      border-radius:15px;
+    }
+    #sayfa2 h2 {font-size:2em; margin-bottom:20px;}
+    #sayfa2 p {margin:10px 0; font-size:1.2em;}
+    #sayfa2 a {display:inline-block; margin-top:15px; padding:10px 20px; background:green; color:white; text-decoration:none; border-radius:8px;}
+    #geriSayim {margin-top:20px; font-size:1.3em; font-weight:bold;}
+
+    /* 3. Sayfa */
+    #sayfa3 {
+      background: url('İSTEME.jpg') no-repeat center center/cover;
+      position: relative;
+    }
+    #sayfa3 .icerik {
+      position:absolute;
+      bottom:30px;
+      width:100%;
+      text-align:center;
+      background-color: rgba(255,255,255,0.7);
+      padding:20px;
+      border-radius:15px;
+    }
+    #sayfa3 form {display:flex; flex-direction:column; gap:10px; align-items:center;}
+    #sayfa3 input {
+      padding:5px;
+      width:200px;
+      font-size:0.9em;
+    }
+    #sayfa3 button {
+      background:green; color:white; padding:10px 20px;
+      border:none; border-radius:8px; cursor:pointer;
+    }
+    #tesekkurMesaji {margin-top:20px; font-size:1.2em; font-weight:bold;}
+  </style>
+</head>
+<body>
+
+  <!-- 1. Sayfa -->
+  <section id="sayfa1">
+    <div class="icerik">
+      <h1>Tuğçe <span>&</span> Tayfur</h1>
+      <p>Bir ömür boyu sürecek beraberliğimize ilk adımı atarken<br> siz değerli dostlarımızı aramızda görmekten mutluluk duyarız.</p>
+      <p class="aile">Elif – Vural ŞENBAŞ                                        Suna – Turhan TATAR</p>
+    </div>
+    <div class="alt">Detaylar için aşağı kaydırınız.</div>
+  </section>
+
+  <!-- 2. Sayfa -->
+  <section id="sayfa2">
+    <div class="icerik">
+      <h2>Düğün Bilgileri</h2>
+      <p><b>Adres:</b> Ezo Davet Salonu<br>Denizköşkler, Dr. Sadık Ahmet Cd. No:35, 34315 Avcılar/İstanbul</p>
+      <p><b>Tarih:</b> 4 Ekim 2025 Cumartesi</p>
+      <p><b>Saat:</b> 19:00 - Nikah: 19:15</p>
+      <a href="https://maps.google.com/?q=Ezo+Davet+Salonu+Avcılar">Yol Tarifi</a>
+      <div id="geriSayim"></div>
+    </div>
+  </section>
+
+  <!-- 3. Sayfa -->
+  <section id="sayfa3">
+    <div class="icerik">
+      <h2>Katılım Bildirimi</h2>
+      <form id="katilimForm" action="https://formsubmit.co/tt16052025@gmail.com" method="POST">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="Ad Soyad" placeholder="Adınız Soyadınız" required>
+        <input type="number" name="Katılımcı Sayısı" placeholder="Katılımcı Sayısı" required>
+        <button type="submit">Gönder</button>
+      </form>
+      <div id="tesekkurMesaji" style="display:none;">
+        <p>Teşekkürler. Düğünde görüşürüz 🎉</p>
+      </div>
+    </div>
+  </section>
+
+<script>
+// Geri sayım
+var hedefTarih = new Date("Oct 4, 2025 19:00:00").getTime();
+var x = setInterval(function() {
+  var simdi = new Date().getTime();
+  var fark = hedefTarih - simdi;
+  var gun = Math.floor(fark / (1000 * 60 * 60 * 24));
+  var saat = Math.floor((fark % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  var dakika = Math.floor((fark % (1000 * 60 * 60)) / (1000 * 60));
+  var saniye = Math.floor((fark % (1000 * 60)) / 1000);
+  document.getElementById("geriSayim").innerHTML = gun + "g " + saat + "s " + dakika + "d " + saniye + "sn";
+  if (fark < 0) {
+    clearInterval(x);
+    document.getElementById("geriSayim").innerHTML = "Düğün Başladı 🎉";
+  }
+}, 1000);
+
+// Form Submit
+document.getElementById('katilimForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const form = e.target;
+  fetch(form.action, {
+    method: "POST",
+    body: new FormData(form),
+    headers: { 'Accept': 'application/json' }
+  }).then(response => {
+    if (response.ok) {
+      form.style.display = 'none';
+      document.getElementById('tesekkurMesaji').style.display = 'block';
+    } else {
+      alert("Bir hata oluştu, lütfen tekrar deneyin.");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
